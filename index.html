@@ -118,7 +118,9 @@ footer .azzera{margin:14px 0 0}
 footer .azzera button{background:none;border:0;color:#fff;opacity:.75;font:400 12.5px var(--testo);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 10px}
 .pin.sel circle{fill:#35177e}
 .pin.sel text{fill:#f6da3b}
+.pin text{font-family:var(--display);font-weight:800;font-size:46px;fill:#35177e;pointer-events:none}
 .pin .spunta{display:none}
+.pin.fatta text{display:none}
 .pin.fatta .spunta{display:inline}
 .pin.sel.fatta circle{fill:#aef9ff}
 .pin.sel.fatta text{fill:#35177e}
@@ -148,6 +150,7 @@ footer .azzera button{background:none;border:0;color:#fff;opacity:.75;font:400 1
 .card .nav button:active:not(:disabled){transform:scale(.9)}
 .card .nav button:disabled{opacity:.3;cursor:default}
 .card .nav svg{width:20px;height:20px}
+.card .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--viola);color:var(--giallo);display:flex;align-items:center;justify-content:center;font:800 25px/1 var(--display);padding-top:1px}
 .card h3{padding-top:0;font-size:30px;font-weight:800;-webkit-text-stroke:.4px currentColor;margin:0;line-height:1;flex:1;min-width:0;text-transform:uppercase;letter-spacing:.02em}
 .card.start .top{margin-bottom:6px}
 .card p{margin:0;font-size:16px;line-height:1.35}
@@ -548,10 +551,10 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var svg=document.getElementById('mappa-svg'),box=document.querySelector('.mapbox'),mapEl=document.getElementById('mapscroll'),car=document.getElementById('carosello');
   var pins={};document.querySelectorAll('#mappa-svg .pin').forEach(function(p){if(p.id==='pin-start')return;pins[p.dataset.n]=p;});
-  // Pin senza numeri: l'ordine è libero. La spunta appare solo quando la tappa è fatta.
+  // Pin numerati da 1 a 11 (identificano l'espositore, non un ordine). Quando la tappa è fatta il numero lascia il posto alla spunta.
   Object.keys(pins).forEach(function(k){
     if(k==='start')return;var p=pins[k],tx=p.querySelector('text');
-    if(tx)tx.textContent='';p.setAttribute('aria-label',p.dataset.nome);
+    if(tx){tx.removeAttribute('font-family');tx.removeAttribute('font-size');tx.setAttribute('y','16');}p.setAttribute('aria-label','Tappa '+p.dataset.n+': '+p.dataset.nome);
     var pn=document.createElementNS('http://www.w3.org/2000/svg','path');pn.setAttribute('class','spunta');pn.setAttribute('d','M-13 1.500L-4 10.500L14 -9');
     pn.setAttribute('fill','none');pn.setAttribute('stroke','#35177e');pn.setAttribute('stroke-width','7.500');pn.setAttribute('stroke-linecap','round');pn.setAttribute('stroke-linejoin','round');
     p.querySelector('.pin-in').appendChild(pn);
@@ -576,7 +579,7 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
   var h='';
   ORDINE.forEach(function(k,i){
     var nav='<div class="nav"><button type="button" data-d="-1" aria-label="Tappa precedente">'+UP+'</button><button type="button" data-d="1" aria-label="Tappa successiva">'+DOWN+'</button></div>';
-    {var t=TAPPE[k-1];h+='<article class="card glass glass-light" role="listitem" data-i="'+i+'"><div class="top"><h3>'+esc(t.nome)+'</h3></div><div class="blk vino"><span class="ic"><svg viewBox="0 0 20 40" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 2h13c.7 9-1.800 16.500-6.500 18C5.300 18.500 2.800 11 3.500 2Z"/><path d="M10 20v16M5.500 38h9"/></svg></span><span><i>'+esc(t.cantina)+'</i><b>'+esc(t.vino)+'</b></span></div><div class="blk cibo"><span class="ic">'+ICONE[t.tipo||'generico']+'</span><span><b>'+ph(t.stuz)+'</b></span></div><div class="foot"><button type="button" class="ok" data-ok="'+t.n+'" aria-pressed="false" aria-label="Segna come assaggiata"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>'+nav+'</div></article>';}
+    {var t=TAPPE[k-1];h+='<article class="card glass glass-light" role="listitem" data-i="'+i+'"><div class="top"><span class="num" aria-hidden="true">'+t.n+'</span><h3>'+esc(t.nome)+'</h3></div><div class="blk vino"><span class="ic"><svg viewBox="0 0 20 40" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 2h13c.7 9-1.800 16.500-6.500 18C5.300 18.500 2.800 11 3.500 2Z"/><path d="M10 20v16M5.500 38h9"/></svg></span><span><i>'+esc(t.cantina)+'</i><b>'+esc(t.vino)+'</b></span></div><div class="blk cibo"><span class="ic">'+ICONE[t.tipo||'generico']+'</span><span><b>'+ph(t.stuz)+'</b></span></div><div class="foot"><button type="button" class="ok" data-ok="'+t.n+'" aria-pressed="false" aria-label="Segna come assaggiata"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>'+nav+'</div></article>';}
   });
   car.innerHTML=h;
   var cards=Array.prototype.slice.call(car.querySelectorAll('.card'));
