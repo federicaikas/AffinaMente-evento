@@ -70,7 +70,10 @@ section{padding:18px 0}
 .hv.chiuso{height:0!important}
 .hv.chiuso .hero-video{transform:scaleY(.25);opacity:0}
 .hero{transition:padding-top .95s cubic-bezier(.65,0,.25,1)}
-.hero.sopra{padding-top:30px}
+.hero.sopra{padding-top:14px;padding-bottom:16px}
+.logo,.data{transition:width .95s cubic-bezier(.65,0,.25,1),margin .95s cubic-bezier(.65,0,.25,1),font-size .95s cubic-bezier(.65,0,.25,1)}
+.hero.sopra .logo{width:min(50%,200px);margin:0 auto 2px}
+.hero.sopra .data{font-size:14px;letter-spacing:.1em}
 @media (prefers-reduced-motion:reduce){.hv,.hv .hero-video,.hero{transition:none}}
 .badge{display:inline-block;white-space:nowrap;padding:6px 16px;border-radius:99px;font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
 .logo{display:block;width:min(82%,380px);height:auto;margin:26px auto 4px}
@@ -105,12 +108,16 @@ section{padding:18px 0}
 @keyframes onda{0%{transform:scale(1);opacity:.95}100%{transform:scale(2.1);opacity:0}}
 .card .foot{position:absolute;left:14px;right:14px;bottom:-24px;z-index:3;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;pointer-events:none}
 .card .foot>*{pointer-events:auto}
-.card .ok{flex:none;width:48px;height:48px;margin:0;padding:0;border:0;background:none;color:var(--viola);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s}
-.card .ok:active{transform:scale(.9)}
-.card .ok .cb{width:46px;height:46px;box-shadow:0 4px 12px rgba(20,10,70,.3);border-radius:50%;border:2px solid var(--viola);background:#fff;display:flex;align-items:center;justify-content:center;transition:background .2s}
-.card .ok .cb svg{width:20px;height:20px;opacity:.35;transition:opacity .2s}
+.card .ok{flex:none;height:48px;margin:0;padding:0;border:0;background:none;color:var(--viola);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s}
+.card .ok:active{transform:scale(.94)}
+.card .ok .cb{height:46px;padding:0 20px 0 13px;gap:8px;box-shadow:0 4px 12px rgba(20,10,70,.3);border-radius:99px;border:2px solid var(--viola);background:#fff;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.card .ok .cb svg{width:26px;height:26px;flex:none}
+.card .ok .cb .v{opacity:.3;transition:opacity .2s}
+.card .ok .cb .anello{fill:transparent;transition:fill .2s}
+.card .ok .cb em{font:800 19px/1 var(--display);font-style:normal;text-transform:uppercase;letter-spacing:.08em;padding-top:1px}
 .card.fatta .ok .cb{background:var(--viola);color:#aef9ff;border-color:#fff;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
-.card.fatta .ok .cb svg{opacity:1}
+.card.fatta .ok .cb .anello{fill:#aef9ff;stroke:#aef9ff}
+.card.fatta .ok .cb .v{opacity:1;stroke:var(--viola)}
 @keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 #mappa-svg polygon.fatta{fill:#aef9ff}
 .pin.fatta circle{fill:#aef9ff}
@@ -579,7 +586,7 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
   var h='';
   ORDINE.forEach(function(k,i){
     var nav='<div class="nav"><button type="button" data-d="-1" aria-label="Tappa precedente">'+UP+'</button><button type="button" data-d="1" aria-label="Tappa successiva">'+DOWN+'</button></div>';
-    {var t=TAPPE[k-1];h+='<article class="card glass glass-light" role="listitem" data-i="'+i+'"><div class="top"><span class="num" aria-hidden="true">'+t.n+'</span><h3>'+esc(t.nome)+'</h3></div><div class="blk vino"><span class="ic"><svg viewBox="0 0 20 40" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 2h13c.7 9-1.800 16.500-6.500 18C5.300 18.500 2.800 11 3.500 2Z"/><path d="M10 20v16M5.500 38h9"/></svg></span><span><i>'+esc(t.cantina)+'</i><b>'+esc(t.vino)+'</b></span></div><div class="blk cibo"><span class="ic">'+ICONE[t.tipo||'generico']+'</span><span><b>'+ph(t.stuz)+'</b></span></div><div class="foot"><button type="button" class="ok" data-ok="'+t.n+'" aria-pressed="false" aria-label="Segna come assaggiata"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>'+nav+'</div></article>';}
+    {var t=TAPPE[k-1];h+='<article class="card glass glass-light" role="listitem" data-i="'+i+'"><div class="top"><span class="num" aria-hidden="true">'+t.n+'</span><h3>'+esc(t.nome)+'</h3></div><div class="blk vino"><span class="ic"><svg viewBox="0 0 20 40" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 2h13c.7 9-1.800 16.500-6.500 18C5.300 18.500 2.800 11 3.500 2Z"/><path d="M10 20v16M5.500 38h9"/></svg></span><span><i>'+esc(t.cantina)+'</i><b>'+esc(t.vino)+'</b></span></div><div class="blk cibo"><span class="ic">'+ICONE[t.tipo||'generico']+'</span><span><b>'+ph(t.stuz)+'</b></span></div><div class="foot"><button type="button" class="ok" data-ok="'+t.n+'" aria-pressed="false" aria-label="Segna come assaggiata"><span class="cb"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="anello" cx="13" cy="13" r="10.8"/><path class="v" d="M8 13.4l3.6 3.6L18.4 9.6"/></svg><em>Fatto</em></span></button>'+nav+'</div></article>';}
   });
   car.innerHTML=h;
   var cards=Array.prototype.slice.call(car.querySelectorAll('.card'));
