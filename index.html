@@ -89,7 +89,7 @@ section{padding:18px 0}
   background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(174,249,255,.92));box-shadow:inset 0 1.5px 0 #fff,0 8px 26px rgba(20,10,70,.4)}
 .btn,.btn:active,
 /* Mappa */
-.mapbox{position:relative;height:clamp(210px,34svh,320px);border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.6);box-shadow:0 14px 40px rgba(20,10,70,.5)}
+.mapbox{position:relative;height:var(--mh,clamp(210px,34svh,320px));border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.6);box-shadow:0 14px 40px rgba(20,10,70,.5)}
 .mapscroll{background:var(--menta);line-height:0;height:100%;touch-action:none;cursor:grab}
 #mappa-svg{display:block;width:100%;height:100%}
 #etichetta{pointer-events:none}
@@ -149,7 +149,7 @@ footer .azzera button{background:none;border:0;color:#fff;opacity:.75;font:400 1
 .carosello{flex:none;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px calc((min(100vw,760px) - var(--cw))/2) 34px;margin:0 -18px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .carosello::-webkit-scrollbar{display:none}
 .carosello::-webkit-scrollbar{display:none}
-.card{font-family:var(--display);flex:0 0 var(--cw);scroll-snap-align:center;scroll-snap-stop:always;position:relative;padding:14px 16px 34px;border-radius:22px;opacity:.78;transform:scale(.96);transition:opacity .3s,transform .3s cubic-bezier(.2,.9,.3,1.2);text-align:left}
+.card{font-family:var(--display);flex:0 0 var(--cw);scroll-snap-align:center;scroll-snap-stop:always;position:relative;padding:14px 16px 38px;border-radius:22px;opacity:.78;transform:scale(.96);transition:opacity .3s,transform .3s cubic-bezier(.2,.9,.3,1.2);text-align:left}
 .card.att{opacity:1;transform:none;box-shadow:0 0 0 3px #fff,0 10px 28px rgba(20,10,70,.35)}
 .card .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .card .nav{display:flex;gap:10px}
@@ -225,6 +225,8 @@ footer .azzera button{background:none;border:0;color:#fff;opacity:.75;font:400 1
 /* Fluidità: niente effetti costosi mentre le card scorrono */
 .card.glass-light{-webkit-backdrop-filter:none;backdrop-filter:none}
 .card{will-change:transform}
+.card .cibo b .pz{display:block}
+.card .cibo b .pz+.pz{margin-top:5px}
 .scorre .card.att.glass-light,.scorre .card.att.glass-light::before{animation-play-state:paused}
 .scorre #mappa-svg polygon.acceso{filter:none}
 .scorre #mappa-svg,.scorre #mappa-svg *{shape-rendering:optimizeSpeed;text-rendering:optimizeSpeed}
@@ -426,7 +428,7 @@ footer .piccolo{max-width:44ch;text-wrap:balance;margin:0 auto;font-size:12px;li
 <text x="712" y="1832" text-anchor="start" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="30" fill="#e5405a" stroke="#f5fff9" stroke-width="9" stroke-linejoin="round" paint-order="stroke">Cinema</text>
 <text x="712" y="1868" text-anchor="start" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="30" fill="#e5405a" stroke="#f5fff9" stroke-width="9" stroke-linejoin="round" paint-order="stroke">Garden</text>
 </g>
-<g id="tappe"><g class="pin" id="pin-1" data-n="1" data-nome="Room 30" transform="translate(1536 240)" tabindex="0" role="button" aria-label="Tappa 1: Room 30"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">1</text></g></g><g class="pin" id="pin-2" data-n="2" data-nome="Odo Serramenti" transform="translate(1448 366)" tabindex="0" role="button" aria-label="Tappa 2: Odo Serramenti"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">2</text></g></g><g class="pin" id="pin-3" data-n="3" data-nome="Pescheria La Conchiglia" transform="translate(1097 437)" tabindex="0" role="button" aria-label="Tappa 3: Pescheria La Conchiglia"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">3</text></g></g><g class="pin" id="pin-4" data-n="4" data-nome="Caffè Italia" transform="translate(1580 530)" tabindex="0" role="button" aria-label="Tappa 4: Caffè Italia"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">4</text></g></g><g class="pin" id="pin-5" data-n="5" data-nome="Pianta Calzature" transform="translate(1251 590)" tabindex="0" role="button" aria-label="Tappa 5: Pianta Calzature"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">5</text></g></g><g class="pin" id="pin-6" data-n="6" data-nome="Mariella Boutique" transform="translate(1147 727)" tabindex="0" role="button" aria-label="Tappa 6: Mariella Boutique"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">6</text></g></g><g class="pin" id="pin-7" data-n="7" data-nome="Ci Si Vede Ottica" transform="translate(1366 1240)" tabindex="0" role="button" aria-label="Tappa 7: Ci Si Vede Ottica"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">7</text></g></g><g class="pin" id="pin-8" data-n="8" data-nome="Taccolini Wine Zero" transform="translate(1402 1397)" tabindex="0" role="button" aria-label="Tappa 8: Taccolini Wine Zero"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">8</text></g></g><g class="pin" id="pin-9" data-n="9" data-nome="Officina Spatti" transform="translate(1300 1500)" tabindex="0" role="button" aria-label="Tappa 9: Officina Spatti"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">9</text></g></g><g class="pin" id="pin-10" data-n="10" data-nome="Gerry Sport" transform="translate(1204 1593)" tabindex="0" role="button" aria-label="Tappa 10: Gerry Sport"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">10</text></g></g><g class="pin" id="pin-11" data-n="11" data-nome="Nonchalance Moda" transform="translate(1078 1720)" tabindex="0" role="button" aria-label="Tappa 11: Nonchalance Moda"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">11</text></g></g><g class="pin start" id="pin-start" data-nome="Caffè Stazione" transform="translate(1726 544)" tabindex="0" role="button" aria-label="Partenza: Caffè Stazione, ritiro calici"><g class="pin-in"><circle class="pulse" r="40" fill="none" stroke="#f6da3b" stroke-width="5"/><circle r="40" fill="#35177e" stroke="#f5fff9" stroke-width="7"/><polygon points="0.0,-30.0 7.6,-10.5 28.5,-9.3 12.4,4.0 17.6,24.3 0.0,13.0 -17.6,24.3 -12.4,4.0 -28.5,-9.3 -7.6,-10.5" fill="#f6da3b" transform="scale(.8)"/></g></g><text x="1726" y="486" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="26" fill="#35177e" stroke="#f5fff9" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Caffè Stazione</text></g>
+<g id="tappe"><g class="pin" id="pin-1" data-n="1" data-nome="Room 30" transform="translate(1536 240)" tabindex="0" role="button" aria-label="Tappa 1: Room 30"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">1</text></g></g><g class="pin" id="pin-2" data-n="2" data-nome="Odo Serramenti" transform="translate(1448 366)" tabindex="0" role="button" aria-label="Tappa 2: Odo Serramenti"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">2</text></g></g><g class="pin" id="pin-3" data-n="3" data-nome="Caffè Italia" transform="translate(1580 530)" tabindex="0" role="button" aria-label="Tappa 3: Caffè Italia"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">3</text></g></g><g class="pin" id="pin-4" data-n="4" data-nome="Pescheria La Conchiglia" transform="translate(1097 437)" tabindex="0" role="button" aria-label="Tappa 4: Pescheria La Conchiglia"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">4</text></g></g><g class="pin" id="pin-5" data-n="5" data-nome="Pianta Calzature" transform="translate(1251 590)" tabindex="0" role="button" aria-label="Tappa 5: Pianta Calzature"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">5</text></g></g><g class="pin" id="pin-6" data-n="6" data-nome="Mariella Boutique" transform="translate(1147 727)" tabindex="0" role="button" aria-label="Tappa 6: Mariella Boutique"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">6</text></g></g><g class="pin" id="pin-7" data-n="7" data-nome="Ci Si Vede Ottica" transform="translate(1366 1240)" tabindex="0" role="button" aria-label="Tappa 7: Ci Si Vede Ottica"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">7</text></g></g><g class="pin" id="pin-8" data-n="8" data-nome="Taccolini Wine Zero" transform="translate(1402 1397)" tabindex="0" role="button" aria-label="Tappa 8: Taccolini Wine Zero"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">8</text></g></g><g class="pin" id="pin-9" data-n="9" data-nome="Officina Spatti" transform="translate(1300 1500)" tabindex="0" role="button" aria-label="Tappa 9: Officina Spatti"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">9</text></g></g><g class="pin" id="pin-10" data-n="10" data-nome="Gerry Sport" transform="translate(1204 1593)" tabindex="0" role="button" aria-label="Tappa 10: Gerry Sport"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">10</text></g></g><g class="pin" id="pin-11" data-n="11" data-nome="Nonchalance Moda" transform="translate(1078 1720)" tabindex="0" role="button" aria-label="Tappa 11: Nonchalance Moda"><g class="pin-in"><circle r="34" fill="#f6da3b" stroke="#f5fff9" stroke-width="7"/><text y="12" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="36" fill="#35177e">11</text></g></g><g class="pin start" id="pin-start" data-nome="Caffè Stazione" transform="translate(1726 544)" tabindex="0" role="button" aria-label="Partenza: Caffè Stazione, ritiro calici"><g class="pin-in"><circle class="pulse" r="40" fill="none" stroke="#f6da3b" stroke-width="5"/><circle r="40" fill="#35177e" stroke="#f5fff9" stroke-width="7"/><polygon points="0.0,-30.0 7.6,-10.5 28.5,-9.3 12.4,4.0 17.6,24.3 0.0,13.0 -17.6,24.3 -12.4,4.0 -28.5,-9.3 -7.6,-10.5" fill="#f6da3b" transform="scale(.8)"/></g></g><text x="1726" y="486" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="26" fill="#35177e" stroke="#f5fff9" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Caffè Stazione</text></g>
 </g>
 
 </svg>
@@ -464,92 +466,95 @@ footer .piccolo{max-width:44ch;text-wrap:balance;margin:0 auto;font-size:12px;li
 /* DATI DELLE TAPPE: per cambiare vino o stuzzichino si modifica solo qui. */
 var TAPPE=[
  {
-  "tipo": "salume",
+  "tipo": "formaggio",
   "n": 1,
   "nome": "Room 30",
-  "stuz": "Salume nostrano",
-  "vino": "Fiano di Avellino",
-  "cantina": "Berlucchi"
+  "stuz": "Silter DOP",
+  "vino": "con Tonica Rovere San Pellegrino",
+  "cantina": "Gin Orobie"
  },
  {
-  "tipo": "formaggio",
+  "tipo": "salume",
   "n": 2,
   "nome": "Odo Serramenti",
-  "stuz": "Formaggio nostrano",
-  "vino": "Fiano di Avellino",
-  "cantina": "Berlucchi"
+  "stuz": "Coppa Barbetti",
+  "vino": "Rodino / Villonga",
+  "cantina": "Le Due Vigne"
  },
  {
-  "tipo": "pesce",
+  "tipo": "panettone",
   "n": 3,
-  "nome": "Pescheria La Conchiglia",
-  "stuz": "Crudité di tonno rosso del Mediterraneo e melograno",
-  "vino": "Fiano di Avellino",
-  "cantina": "Berlucchi"
+  "nome": "Caffè Italia",
+  "stuz": "Spongada",
+  "vino": "Amaro del Rifugio",
+  "cantina": ""
  },
  {
   "tipo": "pesce",
   "n": 4,
-  "nome": "Caffè Italia",
-  "stuz": "Schiacciatina con mousse di baccalà aromatizzato alla menta e scaglie di mandorle",
-  "vino": "Fiano di Avellino",
-  "cantina": "Berlucchi"
+  "nome": "Pescheria La Conchiglia",
+  "stuz": [
+   "Crudité di tonno pinna gialla e melograno",
+   "Tartare di gambero rosso e mango"
+  ],
+  "vino": "Brut",
+  "cantina": "Barboglio de Gaioncelli"
  },
  {
-  "tipo": "pesce",
+  "tipo": "panettone",
   "n": 5,
   "nome": "Pianta Calzature",
-  "stuz": "Monoporzione di riso Venere con gambero Viola di Sicilia",
-  "vino": "Fiano di Avellino",
-  "cantina": "Berlucchi"
+  "stuz": "Panettone alla birra",
+  "vino": "Birra",
+  "cantina": "La Martina"
  },
  {
   "tipo": "pesce",
   "n": 6,
   "nome": "Mariella Boutique",
-  "stuz": "Crostone con farina di polenta e ragù di piovra 2.0",
-  "vino": "Fiano di Avellino",
-  "cantina": "Berlucchi"
- },
- {
-  "tipo": "salume",
-  "n": 7,
-  "nome": "Ci Si Vede Ottica",
-  "stuz": "Salume nostrano",
-  "vino": "Fiano di Avellino",
-  "cantina": "Berlucchi"
+  "stuz": "Riso Venere con gambero viola",
+  "vino": "Merlot IGT",
+  "cantina": "Cantina Zanetta"
  },
  {
   "tipo": "pesce",
+  "n": 7,
+  "nome": "Ci Si Vede Ottica",
+  "stuz": "Schiacciatina con mousse di baccalà, menta e mandorle",
+  "vino": "Lugana",
+  "cantina": "Costaripa"
+ },
+ {
+  "tipo": "salume",
   "n": 8,
   "nome": "Taccolini Wine Zero",
-  "stuz": "Lobster roll",
-  "vino": "Fiano di Avellino",
-  "cantina": "Berlucchi"
+  "stuz": "Salame Boario",
+  "vino": "Sauvignon",
+  "cantina": "Villa Russiz"
  },
  {
-  "tipo": "formaggio",
+  "tipo": "salume",
   "n": 9,
   "nome": "Officina Spatti",
-  "stuz": "Formaggio nostrano",
-  "vino": "Fiano di Avellino",
-  "cantina": "Berlucchi"
+  "stuz": "Prosciutto artigianale Val Grigna",
+  "vino": "Chianti",
+  "cantina": "Petrognano"
  },
  {
-  "tipo": "panettone",
+  "tipo": "pesce",
   "n": 10,
   "nome": "Gerry Sport",
-  "stuz": "Panettone [gusto da definire]",
-  "vino": "Fiano di Avellino",
-  "cantina": "Berlucchi"
+  "stuz": "Lobster roll",
+  "vino": "Brut Franciacorta 25",
+  "cantina": "Freccianera"
  },
  {
-  "tipo": "generico",
+  "tipo": "pesce",
   "n": 11,
   "nome": "Nonchalance Moda",
-  "stuz": "[stuzzichino da definire]",
-  "vino": "Fiano di Avellino",
-  "cantina": "Berlucchi"
+  "stuz": "Crostone di polenta e ragù di piovra",
+  "vino": "Vermentino di Toscana",
+  "cantina": "Le Colonne"
  }
 ];
 var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 ritiri il kit: sacchetta portacalice, calice in vetro (resta tuo come ricordo) e tessera coupon.'};
@@ -586,7 +591,7 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
   var h='';
   ORDINE.forEach(function(k,i){
     var nav='<div class="nav"><button type="button" data-d="-1" aria-label="Tappa precedente">'+UP+'</button><button type="button" data-d="1" aria-label="Tappa successiva">'+DOWN+'</button></div>';
-    {var t=TAPPE[k-1];h+='<article class="card glass glass-light" role="listitem" data-i="'+i+'"><div class="top"><span class="num" aria-hidden="true">'+t.n+'</span><h3>'+esc(t.nome)+'</h3></div><div class="blk vino"><span class="ic"><svg viewBox="0 0 20 40" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 2h13c.7 9-1.800 16.500-6.500 18C5.300 18.500 2.800 11 3.500 2Z"/><path d="M10 20v16M5.500 38h9"/></svg></span><span><i>'+esc(t.cantina)+'</i><b>'+esc(t.vino)+'</b></span></div><div class="blk cibo"><span class="ic">'+ICONE[t.tipo||'generico']+'</span><span><b>'+ph(t.stuz)+'</b></span></div><div class="foot"><button type="button" class="ok" data-ok="'+t.n+'" aria-pressed="false" aria-label="Segna come assaggiata"><span class="cb"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="anello" cx="13" cy="13" r="10.8"/><path class="v" d="M8 13.4l3.6 3.6L18.4 9.6"/></svg><em>Fatto</em></span></button>'+nav+'</div></article>';}
+    {var t=TAPPE[k-1];h+='<article class="card glass glass-light" role="listitem" data-i="'+i+'"><div class="top"><span class="num" aria-hidden="true">'+t.n+'</span><h3>'+esc(t.nome)+'</h3></div><div class="blk vino"><span class="ic"><svg viewBox="0 0 20 40" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 2h13c.7 9-1.800 16.500-6.500 18C5.300 18.500 2.800 11 3.500 2Z"/><path d="M10 20v16M5.500 38h9"/></svg></span><span>'+(t.cantina?'<i>'+esc(t.cantina)+'</i>':'')+'<b>'+esc(t.vino)+'</b></span></div><div class="blk cibo"><span class="ic">'+ICONE[t.tipo||'generico']+'</span><span><b>'+(Array.isArray(t.stuz)?t.stuz.map(function(x){return '<span class="pz">'+ph(x)+'</span>';}).join(''):ph(t.stuz))+'</b></span></div><div class="foot"><button type="button" class="ok" data-ok="'+t.n+'" aria-pressed="false" aria-label="Segna come assaggiata"><span class="cb"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="anello" cx="13" cy="13" r="10.8"/><path class="v" d="M8 13.4l3.6 3.6L18.4 9.6"/></svg><em>Fatto</em></span></button>'+nav+'</div></article>';}
   });
   car.innerHTML=h;
   var cards=Array.prototype.slice.call(car.querySelectorAll('.card'));
@@ -809,7 +814,20 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
   fe.addEventListener('click',function(e){if(e.target===fe)chiudiFesta();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fe.hidden)chiudiFesta();});
   document.getElementById('azzera').addEventListener('click',function(){fatte={};salva();applica();});
-  addEventListener('resize',function(){setVB(vb);});
+  // Su schermi bassi la mappa si accorcia, così mappa e card stanno insieme in una sola schermata
+  function adattaMappa(){
+    var hv=document.getElementById('hv');
+    if(hv&&hv.style.display!=='none'&&hv.offsetHeight>0&&!hv.classList.contains('chiuso'))return; // video ancora aperto
+    box.style.removeProperty('--mh');
+    var def=box.getBoundingClientRect().height,card=car.querySelector('.card.att')||car.querySelector('.card');if(!card)return;
+    var top=box.getBoundingClientRect().top+window.scrollY,ch=card.offsetHeight;
+    var voglio=window.innerHeight-top-ch-24-26;
+    var h=Math.max(170,Math.min(def,voglio));
+    if(h<def-1)box.style.setProperty('--mh',Math.round(h)+'px');
+  }
+  addEventListener('resize',function(){adattaMappa();setVB(vb);});
+  addEventListener('orientationchange',function(){setTimeout(function(){adattaMappa();setVB(vb);},300);});
+  setTimeout(adattaMappa,300);
 
   // Avvio: molto vicino, sulla partenza
   calcolaCentri();trovaEdifici();applica();
