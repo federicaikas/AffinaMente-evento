@@ -89,7 +89,7 @@ section{padding:18px 0}
   background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(174,249,255,.92));box-shadow:inset 0 1.5px 0 #fff,0 8px 26px rgba(20,10,70,.4)}
 .btn,.btn:active,
 /* Mappa */
-.mapbox{position:relative;height:var(--mh,clamp(210px,34svh,320px));border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.6);box-shadow:0 14px 40px rgba(20,10,70,.5)}
+.mapbox{position:relative;width:var(--cw);margin:0 auto;height:var(--mh,clamp(210px,34svh,320px));border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.6);box-shadow:0 14px 40px rgba(20,10,70,.5)}
 .mapscroll{background:var(--menta);line-height:0;height:100%;touch-action:none;cursor:grab}
 #mappa-svg{display:block;width:100%;height:100%}
 #etichetta{pointer-events:none}
@@ -149,16 +149,16 @@ footer .azzera button{background:none;border:0;color:#fff;opacity:.75;font:400 1
 .carosello{flex:none;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px calc((min(100vw,760px) - var(--cw))/2) 34px;margin:0 -18px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .carosello::-webkit-scrollbar{display:none}
 .carosello::-webkit-scrollbar{display:none}
-.card{font-family:var(--display);flex:0 0 var(--cw);scroll-snap-align:center;scroll-snap-stop:always;position:relative;padding:14px 16px 38px;border-radius:22px;opacity:.78;transform:scale(.96);transition:opacity .3s,transform .3s cubic-bezier(.2,.9,.3,1.2);text-align:left}
+.card{font-family:var(--display);flex:0 0 var(--cw);scroll-snap-align:center;scroll-snap-stop:always;position:relative;padding:12px 16px 30px;border-radius:22px;opacity:.78;transform:scale(.96);transition:opacity .3s,transform .3s cubic-bezier(.2,.9,.3,1.2);text-align:left}
 .card.att{opacity:1;transform:none;box-shadow:0 0 0 3px #fff,0 10px 28px rgba(20,10,70,.35)}
-.card .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.card .top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .card .nav{display:flex;gap:10px}
 .card .nav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--viola);box-shadow:0 4px 12px rgba(20,10,70,.3);background:#fff;color:var(--viola);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .12s}
 .card .nav button:active:not(:disabled){transform:scale(.9)}
 .card .nav button:disabled{opacity:.3;cursor:default}
 .card .nav svg{width:20px;height:20px}
 .card .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--viola);color:var(--giallo);display:flex;align-items:center;justify-content:center;font:800 25px/1 var(--display);padding-top:1px}
-.card h3{padding-top:0;font-size:30px;font-weight:800;-webkit-text-stroke:.4px currentColor;margin:0;line-height:1;flex:1;min-width:0;text-transform:uppercase;letter-spacing:.02em}
+.card h3{padding-top:0;font-size:27px;font-weight:800;-webkit-text-stroke:.4px currentColor;margin:0;line-height:1;flex:1;min-width:0;text-transform:uppercase;letter-spacing:.02em}
 .card.start .top{margin-bottom:6px}
 .card p{margin:0;font-size:16px;line-height:1.35}
 .card.start h3{color:var(--viola)}
@@ -166,9 +166,9 @@ footer .azzera button{background:none;border:0;color:#fff;opacity:.75;font:400 1
 .card .blk .ic{position:relative;height:40px}
 .card .blk .ic svg{position:absolute;top:0;left:7px;width:24px;height:100%;stroke-width:2.2px}
 .card .blk .ic svg *{vector-effect:non-scaling-stroke}
-.card .blk i{display:block;font-style:normal;font-weight:800;font-size:15px;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--viola);margin-bottom:1px}
+.card .blk i{display:block;font-style:normal;font-weight:800;font-size:17px;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--viola);margin-bottom:1px}
 .card .blk b{display:block;font-weight:400;font-size:19px;line-height:1.15;letter-spacing:.01em;color:var(--viola)}
-.card .cibo{margin-top:12px}
+.card .cibo{margin-top:8px}
 .card .cibo .ic{height:24px}
 .card .ph{color:var(--viola);opacity:1}
 .ph{font-style:normal;border-bottom:1px dashed currentColor;opacity:.85}
@@ -226,7 +226,10 @@ footer .azzera button{background:none;border:0;color:#fff;opacity:.75;font:400 1
 .card.glass-light{-webkit-backdrop-filter:none;backdrop-filter:none}
 .card{will-change:transform}
 .card .cibo b .pz{display:block}
-.card .cibo b .pz+.pz{margin-top:5px}
+.card .blk.una{align-items:center}
+.card .blk.una .ic{height:40px}
+.card[data-i="3"] .cibo b{font-size:15.5px;line-height:1.12}
+.card .cibo b .pz+.pz{margin-top:3px}
 .scorre .card.att.glass-light,.scorre .card.att.glass-light::before{animation-play-state:paused}
 .scorre #mappa-svg polygon.acceso{filter:none}
 .scorre #mappa-svg,.scorre #mappa-svg *{shape-rendering:optimizeSpeed;text-rendering:optimizeSpeed}
@@ -470,15 +473,15 @@ var TAPPE=[
   "n": 1,
   "nome": "Room 30",
   "stuz": "Silter DOP",
-  "vino": "con Tonica Rovere San Pellegrino",
-  "cantina": "Gin Orobie"
+  "vino": "Gin Orobie con Tonica Rovere San Pellegrino",
+  "cantina": "Gin Tonic"
  },
  {
   "tipo": "salume",
   "n": 2,
   "nome": "Odo Serramenti",
   "stuz": "Coppa Barbetti",
-  "vino": "Rodino / Villonga",
+  "vino": "Spumante Rodino / vino rosso Villonga",
   "cantina": "Le Due Vigne"
  },
  {
@@ -486,8 +489,8 @@ var TAPPE=[
   "n": 3,
   "nome": "Caffè Italia",
   "stuz": "Spongada",
-  "vino": "Amaro del Rifugio",
-  "cantina": ""
+  "vino": "",
+  "cantina": "Amaro del Rifugio"
  },
  {
   "tipo": "pesce",
@@ -497,7 +500,7 @@ var TAPPE=[
    "Crudité di tonno pinna gialla e melograno",
    "Tartare di gambero rosso e mango"
   ],
-  "vino": "Brut",
+  "vino": "Franciacorta Brut",
   "cantina": "Barboglio de Gaioncelli"
  },
  {
@@ -505,8 +508,8 @@ var TAPPE=[
   "n": 5,
   "nome": "Pianta Calzature",
   "stuz": "Panettone alla birra",
-  "vino": "Birra",
-  "cantina": "La Martina"
+  "vino": "Birra artigianale",
+  "cantina": "Birrificio La Martina"
  },
  {
   "tipo": "pesce",
@@ -522,14 +525,14 @@ var TAPPE=[
   "nome": "Ci Si Vede Ottica",
   "stuz": "Schiacciatina con mousse di baccalà, menta e mandorle",
   "vino": "Lugana",
-  "cantina": "Costaripa"
+  "cantina": "Cantina Costaripa"
  },
  {
   "tipo": "salume",
   "n": 8,
   "nome": "Taccolini Wine Zero",
   "stuz": "Salame Boario",
-  "vino": "Sauvignon",
+  "vino": "Sauvignon-Collio",
   "cantina": "Villa Russiz"
  },
  {
@@ -538,7 +541,7 @@ var TAPPE=[
   "nome": "Officina Spatti",
   "stuz": "Prosciutto artigianale Val Grigna",
   "vino": "Chianti",
-  "cantina": "Petrognano"
+  "cantina": "Cantina Petrognano"
  },
  {
   "tipo": "pesce",
@@ -572,7 +575,7 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
     p.querySelector('.pin-in').appendChild(pn);
   });
   var ORDINE=[];TAPPE.forEach(function(t){ORDINE.push(t.n);});
-  var FULL=[640,120,1260,1800],W0=760,WMIN=260,WMAX=2500,cur=-1,vb=FULL.slice(),anim=0,ready=false,userMoved=false;
+  var FULL=[640,120,1260,1800],ART=[0,0,2046,2150],W0=760,WMIN=260,WMAX=2500,cur=-1,vb=FULL.slice(),anim=0,ready=false,userMoved=false;
 
   function esc(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
   function ph(t){return /\[.*\]/.test(t)?'<span class="ph">'+esc(t)+'</span>':esc(t);}
@@ -591,7 +594,7 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
   var h='';
   ORDINE.forEach(function(k,i){
     var nav='<div class="nav"><button type="button" data-d="-1" aria-label="Tappa precedente">'+UP+'</button><button type="button" data-d="1" aria-label="Tappa successiva">'+DOWN+'</button></div>';
-    {var t=TAPPE[k-1];h+='<article class="card glass glass-light" role="listitem" data-i="'+i+'"><div class="top"><span class="num" aria-hidden="true">'+t.n+'</span><h3>'+esc(t.nome)+'</h3></div><div class="blk vino"><span class="ic"><svg viewBox="0 0 20 40" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 2h13c.7 9-1.800 16.500-6.500 18C5.300 18.500 2.800 11 3.500 2Z"/><path d="M10 20v16M5.500 38h9"/></svg></span><span>'+(t.cantina?'<i>'+esc(t.cantina)+'</i>':'')+'<b>'+esc(t.vino)+'</b></span></div><div class="blk cibo"><span class="ic">'+ICONE[t.tipo||'generico']+'</span><span><b>'+(Array.isArray(t.stuz)?t.stuz.map(function(x){return '<span class="pz">'+ph(x)+'</span>';}).join(''):ph(t.stuz))+'</b></span></div><div class="foot"><button type="button" class="ok" data-ok="'+t.n+'" aria-pressed="false" aria-label="Segna come assaggiata"><span class="cb"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="anello" cx="13" cy="13" r="10.8"/><path class="v" d="M8 13.4l3.6 3.6L18.4 9.6"/></svg><em>Fatto</em></span></button>'+nav+'</div></article>';}
+    {var t=TAPPE[k-1];h+='<article class="card glass glass-light" role="listitem" data-i="'+i+'"><div class="top"><span class="num" aria-hidden="true">'+t.n+'</span><h3>'+esc(t.nome)+'</h3></div><div class="blk vino'+(t.vino?'':' una')+'"><span class="ic"><svg viewBox="0 0 20 40" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 2h13c.7 9-1.800 16.500-6.500 18C5.300 18.500 2.800 11 3.500 2Z"/><path d="M10 20v16M5.500 38h9"/></svg></span><span>'+(t.cantina?'<i>'+esc(t.cantina)+'</i>':'')+(t.vino?'<b>'+esc(t.vino)+'</b>':'')+'</span></div><div class="blk cibo"><span class="ic">'+ICONE[t.tipo||'generico']+'</span><span><b>'+(Array.isArray(t.stuz)?t.stuz.map(function(x){return '<span class="pz">'+ph(x)+'</span>';}).join(''):ph(t.stuz))+'</b></span></div><div class="foot"><button type="button" class="ok" data-ok="'+t.n+'" aria-pressed="false" aria-label="Segna come assaggiata"><span class="cb"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="anello" cx="13" cy="13" r="10.8"/><path class="v" d="M8 13.4l3.6 3.6L18.4 9.6"/></svg><em>Fatto</em></span></button>'+nav+'</div></article>';}
   });
   car.innerHTML=h;
   var cards=Array.prototype.slice.call(car.querySelectorAll('.card'));
@@ -621,11 +624,11 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
   // ----- Mappa -----
   function aspect(){return box.clientHeight/Math.max(1,box.clientWidth);}
   function clampVB(v){
-    var w=Math.max(WMIN,Math.min(WMAX,v[2])),hh=w*aspect();
+    // la vista resta sempre dentro il disegno: niente bordi vuoti ai lati
+    var asp=aspect(),w=Math.max(WMIN,Math.min(WMAX,ART[2],ART[3]/asp,v[2])),hh=w*asp;
     var cx=v[0]+v[2]/2,cy=v[1]+v[3]/2;
-    cx=Math.max(FULL[0],Math.min(FULL[0]+FULL[2],cx));
-    cy=Math.max(FULL[1],Math.min(FULL[1]+FULL[3],cy));
-    return [cx-w/2,cy-hh/2,w,hh];
+    var x=Math.max(ART[0],Math.min(ART[0]+ART[2]-w,cx-w/2)),y=Math.max(ART[1],Math.min(ART[1]+ART[3]-hh,cy-hh/2));
+    return [x,y,w,hh];
   }
   var NS='http://www.w3.org/2000/svg',et=document.createElementNS(NS,'g'),etr=document.createElementNS(NS,'rect'),ett=document.createElementNS(NS,'text');
   et.setAttribute('id','etichetta');et.setAttribute('visibility','hidden');et.appendChild(etr);et.appendChild(ett);svg.appendChild(et);
@@ -822,8 +825,8 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
     var def=box.getBoundingClientRect().height,card=car.querySelector('.card.att')||car.querySelector('.card');if(!card)return;
     var top=box.getBoundingClientRect().top+window.scrollY,ch=card.offsetHeight;
     var voglio=window.innerHeight-top-ch-24-26;
-    var h=Math.max(170,Math.min(def,voglio));
-    if(h<def-1)box.style.setProperty('--mh',Math.round(h)+'px');
+    var h=Math.max(170,Math.min(def+34,320,voglio));
+    if(Math.abs(h-def)>1)box.style.setProperty('--mh',Math.round(h)+'px');
   }
   addEventListener('resize',function(){adattaMappa();setVB(vb);});
   addEventListener('orientationchange',function(){setTimeout(function(){adattaMappa();setVB(vb);},300);});
