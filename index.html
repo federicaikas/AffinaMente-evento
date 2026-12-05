@@ -764,7 +764,7 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
     car.scrollLeft=c.offsetLeft-(car.clientWidth-c.offsetWidth)/2;
     requestAnimationFrame(function(){car.style.scrollSnapType=sn;car.style.scrollBehavior=sb;});
   }
-  var tick=0,fermo=0;
+  var tick=0,fermo=0,passa=0;
   car.addEventListener('scroll',function(){
     movendo(260);clearTimeout(fermo);fermo=setTimeout(function(){if(!auto){teletrasporta();sincro(false);}},160);
     if(tick||auto)return;
@@ -778,8 +778,10 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
   car.addEventListener('pointerdown',function(){if(auto){cancelAnimationFrame(auto);auto=0;car.style.scrollSnapType='';car.style.scrollBehavior='';}},{passive:true});
   car.addEventListener('click',function(e){
     var ok=e.target.closest('.ok');
-    if(ok){var n=ok.dataset.ok,prima=Object.keys(fatte).length;if(fatte[n])delete fatte[n];else{fatte[n]=1;suonoCin();}salva();buzz();applica();
-      if(prima<TAPPE.length&&Object.keys(fatte).length===TAPPE.length)setTimeout(festa,350);return;}
+    if(ok){var n=ok.dataset.ok,prima=Object.keys(fatte).length;if(fatte[n]){delete fatte[n];clearTimeout(passa);}else{fatte[n]=1;suonoCin();}salva();buzz();applica();
+      if(prima<TAPPE.length&&Object.keys(fatte).length===TAPPE.length){setTimeout(festa,350);return;}
+      if(fatte[n]){var da=cur;clearTimeout(passa);passa=setTimeout(function(){if(cur!==da||auto)return;var L=ORDINE.length;if(da+1>=L)vaiA(0,false,'avanti');else vaiA(da+1);},850);}
+      return;}
     var b=e.target.closest('.nav button');if(b){if(!b.disabled){buzz();var L=ORDINE.length,r=cur+(+b.dataset.d);if(r>=L)vaiA(0,false,'avanti');else if(r<0)vaiA(L-1,false,'indietro');else vaiA(r);}return;}
     var c=e.target.closest('.card');if(c&&c.classList.contains('clone')){vaiA(+c.dataset.i,false,c===clonePri?'avanti':'indietro');}else if(c&&+c.dataset.i!==cur)vaiA(+c.dataset.i);
   });
