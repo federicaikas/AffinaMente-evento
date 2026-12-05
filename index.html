@@ -745,7 +745,7 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
   }
   var tick=0,fermo=0;
   car.addEventListener('scroll',function(){
-    movendo(260);clearTimeout(fermo);fermo=setTimeout(function(){if(!auto)teletrasporta();},160);
+    movendo(260);clearTimeout(fermo);fermo=setTimeout(function(){if(!auto){teletrasporta();sincro(false);}},160);
     if(tick||auto)return;
     tick=requestAnimationFrame(function(){tick=0;
       var mid=car.scrollLeft+car.clientWidth/2,best=0,d=1e9;
@@ -831,6 +831,22 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
   addEventListener('resize',function(){adattaMappa();setVB(vb);});
   addEventListener('orientationchange',function(){setTimeout(function(){adattaMappa();setVB(vb);},300);});
   setTimeout(adattaMappa,300);
+
+  // Allinea sempre mappa e card: se il layout cambia (barra di Safari, font, video che si chiude) la mappa torna sulla tappa della card visibile
+  function cartaCentrale(){var mid=car.scrollLeft+car.clientWidth/2,best=cur<0?0:cur,d=1e9;tutte.forEach(function(c){var dd=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(dd<d){d=dd;best=+c.dataset.i;}});return best;}
+  function sincro(ricentra){
+    if(auto||!ready)return;
+    var i=cartaCentrale();
+    if(i!==cur){attiva(i,{silenzioso:true});}
+    else if(ricentra){cancelAnimationFrame(anim);setVB(onPin(vb[2]));}
+  }
+  var rzT=0;function dopoLayout(){clearTimeout(rzT);rzT=setTimeout(function(){sincro(true);},60);}
+  if(window.ResizeObserver){var ro=new ResizeObserver(dopoLayout);ro.observe(box);ro.observe(car);}
+  addEventListener('load',function(){setTimeout(function(){sincro(true);},200);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(function(){sincro(true);},100);});
+  addEventListener('pageshow',function(){setTimeout(function(){sincro(true);},100);});
+  [700,1600,3200].forEach(function(t){setTimeout(function(){sincro(true);},t);});
+  window.sincroMappa=sincro;
 
   // Avvio: molto vicino, sulla partenza
   calcolaCentri();trovaEdifici();applica();
