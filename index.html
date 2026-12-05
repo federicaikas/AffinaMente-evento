@@ -151,7 +151,7 @@ footer .azzera button{background:none;border:0;color:#fff;opacity:.75;font:400 1
 .carosello::-webkit-scrollbar{display:none}
 .card{font-family:var(--display);flex:0 0 var(--cw);scroll-snap-align:center;scroll-snap-stop:always;position:relative;padding:12px 16px 30px;border-radius:22px;opacity:.78;transform:scale(.96);transition:opacity .3s,transform .3s cubic-bezier(.2,.9,.3,1.2);text-align:left}
 .card.att{opacity:1;transform:none;box-shadow:0 0 0 3px #fff,0 10px 28px rgba(20,10,70,.35)}
-.card .top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.card .top{display:flex;align-items:center;gap:12px;margin-bottom:calc(8px + var(--gt,0px))}
 .card .nav{display:flex;gap:10px}
 .card .nav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--viola);box-shadow:0 4px 12px rgba(20,10,70,.3);background:#fff;color:var(--viola);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .12s}
 .card .nav button:active:not(:disabled){transform:scale(.9)}
@@ -835,7 +835,9 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
     clearTimeout(feT);feT=setTimeout(chiudiFesta,9000);
     document.getElementById('festa-ok').focus({preventScroll:true});
   }
-  function chiudiFesta(){clearTimeout(feT);fe.classList.remove('on');setTimeout(function(){fe.hidden=true;cor.innerHTML='';},320);}
+  function chiudiFesta(){clearTimeout(feT);fe.classList.remove('on');setTimeout(function(){fe.hidden=true;cor.innerHTML='';
+    var ft=document.querySelector('footer');if(ft){var y=Math.max(0,Math.min(ft.getBoundingClientRect().top+window.scrollY-12,document.documentElement.scrollHeight-window.innerHeight));window.scrollTo({top:y,behavior:reduced?'auto':'smooth'});}
+  },320);}
   document.getElementById('festa-ok').addEventListener('click',chiudiFesta);
   fe.addEventListener('click',function(e){if(e.target===fe)chiudiFesta();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fe.hidden)chiudiFesta();});
@@ -863,12 +865,23 @@ var START={nome:'Caffè Stazione',testo:'Qui inizia il percorso. Dalle 16.00 rit
     if(i!==cur){attiva(i,{silenzioso:true});}
     else if(ricentra){cancelAnimationFrame(anim);setVB(onPin(vb[2]));}
   }
-  var rzT=0;function dopoLayout(){clearTimeout(rzT);rzT=setTimeout(function(){sincro(true);},60);}
+  // Nelle card con poco contenuto il vuoto in basso si distribuisce un po' sotto il titolo
+  function spaziaTitoli(){
+    cards.forEach(function(c){c.style.removeProperty('--gt');});
+    cards.forEach(function(c){
+      var bl=c.querySelectorAll('.blk');if(!bl.length)return;
+      var slack=c.getBoundingClientRect().bottom-bl[bl.length-1].getBoundingClientRect().bottom;
+      var extra=Math.max(0,Math.min(16,Math.round((slack-34)/3)));
+      if(extra)c.style.setProperty('--gt',extra+'px');
+    });
+  }
+  window.spaziaTitoli=spaziaTitoli;
+  var rzT=0;function dopoLayout(){clearTimeout(rzT);rzT=setTimeout(function(){spaziaTitoli();sincro(true);},60);}
   if(window.ResizeObserver){var ro=new ResizeObserver(dopoLayout);ro.observe(box);ro.observe(car);}
   addEventListener('load',function(){setTimeout(function(){sincro(true);},200);});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(function(){sincro(true);},100);});
   addEventListener('pageshow',function(){setTimeout(function(){sincro(true);},100);});
-  [700,1600,3200].forEach(function(t){setTimeout(function(){sincro(true);},t);});
+  [300,700,1600,3200].forEach(function(t){setTimeout(function(){spaziaTitoli();sincro(true);},t);});
   window.sincroMappa=sincro;
 
   // Avvio: molto vicino, sulla partenza
